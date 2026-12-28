@@ -1,0 +1,8 @@
+{
+ "frames_sent": 150,
+ "frames_received": 150,
+ "expected": 150,
+ "terminal_event": "session.closed",
+ "transcript": "So  you have a lot to talk about.  You're just a kid that writes here. She's just got a face full of stuff to say. That is all. ",
+ "error": null
+}

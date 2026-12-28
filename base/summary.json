@@ -1,0 +1,8 @@
+{
+ "frames_sent": 14,
+ "frames_received": 1,
+ "expected": 150,
+ "terminal_event": "session.expired",
+ "transcript": "So",
+ "error": "ExceptionGroup('unhandled errors in a TaskGroup', [DuplexSessionClosedError('duplex session closed: expired: request_cleanup')])"
+}

@@ -1,0 +1,28 @@
+# Haru-4B native duplex for one session on a 24 GB Mac.
+pipeline: haru
+session_mode: duplex
+async_chunk: false
+dtype: bfloat16
+duplex_session:
+  max_sessions: 1
+  # session.created echoes the voice reference (up to 180 s of audio).
+  max_pending_output_bytes_per_session: 67108864
+  warmup_frames: 0
+stages:
+- stage_id: 0
+  devices: '0'
+  enforce_eager: true
+  async_scheduling: false
+  enable_prefix_caching: false
+  skip_tokenizer_init: true
+  # The Metal GDN kernel requires FP32 state; "auto" resolves to the model dtype.
+  mamba_ssm_cache_dtype: float32
+  max_num_seqs: 1
+  max_model_len: 2048
+  max_num_batched_tokens: 512
+  kv_cache_memory_bytes: 536870912
+  default_sampling_params:
+    temperature: 0.7
+    top_k: 25
+    repetition_penalty: 1.0
+    max_tokens: 1
